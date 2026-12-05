@@ -1,28 +1,43 @@
 [build-system]
+<<<<<<< before updating
 requires = [
     "setuptools>=64",
     "setuptools_scm[toml]>=8",
     "setuptools_dso>=2.1",
     "epicscorelibs>=7.0.7.99.1.1a3",
 ]
+=======
+requires = ["setuptools>=77.0.3", "setuptools_scm[toml]>=8"]
+>>>>>>> after updating
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "softioc"
 classifiers = [
     "Development Status :: 5 - Production/Stable",
+<<<<<<< before updating
     "License :: OSI Approved :: Apache Software License",
+=======
+>>>>>>> after updating
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
 ]
 description = "Embed an EPICS IOC in a Python process"
+<<<<<<< before updating
 # dependencies are set in setup.py as they include an epicscorelibs ABI pin
 # computed at build time by epicscorelibs.version.abi_requires()
 dynamic = ["version", "dependencies"]
 license.file = "LICENSE"
 readme = "README.rst"
+=======
+dependencies = [] # Add project dependencies here, e.g. ["click", "numpy"]
+dynamic = ["version"]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+readme = "README.md"
+>>>>>>> after updating
 requires-python = ">=3.11"
 
 [project.optional-dependencies]
@@ -44,7 +59,7 @@ dev = [
     "sphinx-autobuild",
     "sphinx-copybutton",
     "sphinx-design",
-    "tox-uv",
+    "tox-uv-bare",
     "types-mock",
 ]
 
@@ -144,6 +159,13 @@ env_list = ["pre-commit", "type-checking", "tests", "docs"]
 [tool.tox.env_run_base]
 # Pass all environment variables to the test environments
 passenv = ["*"]
+allowlist_externals = [
+    "pyright",
+    "pytest",
+    "pre-commit",
+    "sphinx-build",
+    "sphinx-autobuild",
+]
 
 [tool.tox.env.pre-commit]
 description = "Run pre-commit on all files"
